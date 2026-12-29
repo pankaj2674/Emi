@@ -17,8 +17,8 @@ class SettingsStore(context: Context) {
         return try {
             EncryptedSharedPreferences.create(
                 FILE_NAME,
-                context,
                 MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
+                context,
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
@@ -27,8 +27,8 @@ class SettingsStore(context: Context) {
             context.deleteSharedPreferences(FILE_NAME)
             EncryptedSharedPreferences.create(
                 FILE_NAME,
-                context,
                 MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
+                context,
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
