@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Saaf bada "E" akshar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,26 L78,26 L78,39 L45,39 L45,49 L72,49 L72,61 L45,61 L45,71 L78,71 L78,84 L32,84 Z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emi</string>
+    <string name="accessibility_service_label">Emi Assistant</string>
+    <string name="accessibility_service_description">Emi ko tumhare bolo hue task karne ke liye screen dekhne aur button dabane ki permission deta hai. Ye sirf tab kaam karta hai jab tum Emi ko command do.</string>
+</resources>
