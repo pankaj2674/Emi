@@ -16,8 +16,8 @@ class SettingsStore(context: Context) {
     private fun createEncrypted(context: Context): SharedPreferences {
         return try {
             EncryptedSharedPreferences.create(
-                context,
                 FILE_NAME,
+                context,
                 MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
@@ -26,8 +26,8 @@ class SettingsStore(context: Context) {
             // Keystore/file kharab ho gaya ho to ek baar saaf karke dobara banao
             context.deleteSharedPreferences(FILE_NAME)
             EncryptedSharedPreferences.create(
-                context,
                 FILE_NAME,
+                context,
                 MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM

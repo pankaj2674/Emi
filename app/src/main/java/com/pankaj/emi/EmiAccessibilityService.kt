@@ -89,29 +89,41 @@ class EmiAccessibilityService : AccessibilityService() {
         } catch (e: Exception) {
             0
         }
-        return suspendCancellableCoroutine { cont ->
+        return suspendCancellableCoroutine<Bitmap?> { cont ->
             try {
-                takeScreenshot(displayId, screenshotExecutor) { buffer ->
-                    try {
-                        val wrapped = Bitmap.wrapHardwareBuffer(
-                            buffer.hardwareBuffer,
-                            buffer.colorSpace
-                        )
-                        // Hardware bitmap compress nahi hota — pehle ARGB copy banao
-                        val copy = if (wrapped != null &&
-                            wrapped.config == Bitmap.Config.HARDWARE
+                takeScreenshot(
+                    displayId,
+                    screenshotExecutor,
+                    object : AccessibilityService.TakeScreenshotCallback {
+                        override fun onSuccess(
+                            screenshotBuffer: AccessibilityService.ScreenshotHardwareBuffer
                         ) {
-                            wrapped.copy(Bitmap.Config.ARGB_8888, true)
-                        } else {
-                            wrapped
+                            try {
+                                val wrapped = Bitmap.wrapHardwareBuffer(
+                                    screenshotBuffer.hardwareBuffer,
+                                    screenshotBuffer.colorSpace
+                                )
+                                // Hardware bitmap compress nahi hota — pehle ARGB copy banao
+                                val copy = if (wrapped != null &&
+                                    wrapped.config == Bitmap.Config.HARDWARE
+                                ) {
+                                    wrapped.copy(Bitmap.Config.ARGB_8888, true)
+                                } else {
+                                    wrapped
+                                }
+                                screenshotBuffer.close()
+                                if (cont.isActive) cont.resume(copy)
+                            } catch (e: Exception) {
+                                try { screenshotBuffer.close() } catch (_: Exception) {}
+                                if (cont.isActive) cont.resume(null)
+                            }
                         }
-                        buffer.close()
-                        if (cont.isActive) cont.resume(copy)
-                    } catch (e: Exception) {
-                        try { buffer.close() } catch (_: Exception) {}
-                        if (cont.isActive) cont.resume(null)
+
+                        override fun onFailure(errorCode: Int) {
+                            if (cont.isActive) cont.resume(null)
+                        }
                     }
-                }
+                )
             } catch (e: Exception) {
                 if (cont.isActive) cont.resume(null)
             }
