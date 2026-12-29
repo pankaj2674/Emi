@@ -96,7 +96,7 @@ class EmiAccessibilityService : AccessibilityService() {
                     screenshotExecutor,
                     object : AccessibilityService.TakeScreenshotCallback {
                         override fun onSuccess(
-                            screenshotBuffer: android.accessibilityservice.ScreenshotHardwareBuffer
+                            screenshotBuffer: android.view.SurfaceControl.ScreenshotHardwareBuffer
                         ) {
                             try {
                                 val wrapped = Bitmap.wrapHardwareBuffer(
