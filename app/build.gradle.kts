@@ -18,6 +18,9 @@ android {
 
     buildTypes {
         release {
+            // Personal sideload ke liye debug key se signed release APK.
+            // (Debug APK debuggable hota hai — kuch OEM installers use reject karte hain.)
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
