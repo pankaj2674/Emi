@@ -96,25 +96,25 @@ class EmiAccessibilityService : AccessibilityService() {
                     screenshotExecutor,
                     object : AccessibilityService.TakeScreenshotCallback {
                         override fun onSuccess(
-                            screenshotBuffer: android.view.SurfaceControl.ScreenshotHardwareBuffer
+                            screenshotResult: AccessibilityService.ScreenshotResult
                         ) {
                             try {
-                                val wrapped = Bitmap.wrapHardwareBuffer(
-                                    screenshotBuffer.hardwareBuffer,
-                                    screenshotBuffer.colorSpace
-                                )
                                 // Hardware bitmap compress nahi hota — pehle ARGB copy banao
-                                val copy = if (wrapped != null &&
-                                    wrapped.config == Bitmap.Config.HARDWARE
-                                ) {
-                                    wrapped.copy(Bitmap.Config.ARGB_8888, true)
-                                } else {
-                                    wrapped
+                                val copy: Bitmap? = screenshotResult.hardwareBuffer.use { hb ->
+                                    val wrapped = Bitmap.wrapHardwareBuffer(
+                                        hb,
+                                        screenshotResult.colorSpace
+                                    )
+                                    if (wrapped != null &&
+                                        wrapped.config == Bitmap.Config.HARDWARE
+                                    ) {
+                                        wrapped.copy(Bitmap.Config.ARGB_8888, true)
+                                    } else {
+                                        wrapped
+                                    }
                                 }
-                                screenshotBuffer.close()
                                 if (cont.isActive) cont.resume(copy)
                             } catch (e: Exception) {
-                                try { screenshotBuffer.close() } catch (_: Exception) {}
                                 if (cont.isActive) cont.resume(null)
                             }
                         }
